@@ -3,7 +3,9 @@ services:
   react-app:
     build:
       context: .
-      dockerfile: docker/Dockerfile
+      dockerfile: Dockerfile
+      args:
+        VITE_CATALOGO_API_URL: ${VITE_CATALOGO_API_URL:-https://admincfapi.ddns.net}
     container_name: react-app
     ports:
       - "3000:80"

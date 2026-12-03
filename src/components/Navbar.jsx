@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { CatalogoContext, useCatalogoProvider } from "../hooks/useCatalogo";
 import logo from '../assets/logo1.png';
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { FaBars, FaChevronDown, FaExternalLinkAlt, FaTimes } from "react-icons/fa";
@@ -10,23 +11,15 @@ const navItems = [
   {
     label: 'CURSOS',
     type: 'dropdown',
-    children: [
-      { label: 'Instalaciones Electricas', path: '/curso/4', type: 'route' },
-      { label: 'Reparacion PC', path: '/curso/1', type: 'route' },
-      { label: 'Diseño Asistido por Autocad', path: '/curso/3', type: 'route' },
-      { label: 'Marketing Digital', path: '/curso/5', type: 'route' },
-      { label: 'Operador Pc', path: '/curso/2', type: 'route' },
-      { label: 'Programador', path: '/curso/7', type: 'route' },
-      { label: 'Programador web', path: '/curso/6', type: 'route' },
-      { label: 'Secretariado Administrativo Contable', path: '/curso/9', type: 'route' },
-      { label: 'Auxiliar Administrativo', path: '/curso/8', type: 'route' },
-    ],
+    children: [],
   },
   { label: 'SUBIR DOCUMENTOS', path: 'https://docs.google.com/forms/d/e/1FAIpQLSf8zVjro-lBU8tDMO4uBPmZ2oqJPqYHvKnGFF3gZwRIA4yDcA/viewform', type: 'external' },
   { label: 'AULA VIRTUAL', path: 'https://aula2.centrodeformacionitinerante2.com/', type: 'external' },
 ];
 
 const Navbar = () => {
+  const catalogo = useCatalogoProvider();
+  const items = navItems.map(item => item.type === "dropdown" ? { ...item, children: [{ label: "Ver todos los cursos", path: "/cursos" }, ...catalogo.cursos.map(c => ({ label: c.nombre, path: `/cursos/${c.id}` }))] } : item);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
@@ -161,7 +154,7 @@ const Navbar = () => {
   };
 
   return (
-    <div>
+    <CatalogoContext.Provider value={catalogo}><div>
       <header ref={headerRef} className="fixed left-0 right-0 top-0 z-[10001] px-3 py-3 md:px-6">
         <nav className={`mx-auto max-w-7xl rounded-3xl border px-4 transition-all duration-300 md:px-6 ${navRouteClass}`}>
           <div className="flex items-center justify-between gap-5">
@@ -176,7 +169,7 @@ const Navbar = () => {
             </Link>
 
             <ul className="hidden items-center gap-1 lg:flex">
-              {navItems.map(renderDesktopItem)}
+              {items.map(renderDesktopItem)}
             </ul>
 
             <button
@@ -191,13 +184,13 @@ const Navbar = () => {
 
           {isMenuOpen && (
             <div ref={mobileMenuRef} className="grid gap-3 pt-4 lg:hidden">
-              {navItems.map(renderMobileItem)}
+              {items.map(renderMobileItem)}
             </div>
           )}
         </nav>
       </header>
       <Outlet />
-    </div>
+    </div></CatalogoContext.Provider>
   );
 };
 

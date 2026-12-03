@@ -1,14 +1,11 @@
 // src/router/index.js
 import { createBrowserRouter } from 'react-router-dom';
 import App from '../App';
-import Posts from '../pages/Posts';
-import PostDetail from '../pages/PostDetail'; // Nuevo componente para el detalle del post
 import Nosotros from '../pages/Nosotros';
 import FormularioAlumno2 from '../pages/FromularioAlumno2';
 import Navbar from '../components/Navbar';
 import Cursos from '../pages/Cursos';
 import CursosDetail from '../pages/CursosDetail';
-import Prueba from '../pages/Prueba';
 import { Navigate } from 'react-router-dom';
 
 
@@ -23,11 +20,11 @@ export const router = createBrowserRouter([
       },
       {
         path: 'posts',
-        element: <Posts />, // Lista de posts
+        element: <p className="m-24">Sección no disponible.</p>,
       },
       {
         path: 'posts/:id',
-        element: <PostDetail />, // Detalle del post
+        element: <p className="m-24">Sección no disponible.</p>,
       },
       {
         path: 'inscripcion',
@@ -42,12 +39,16 @@ export const router = createBrowserRouter([
         element: <Cursos />,
       },
       {
-        path: 'curso/:id',
+        path: 'cursos/:id',
         element: <CursosDetail />,
       },
       {
+        path: 'curso/:id',
+        element: <Navigate to="/cursos" replace />
+      },
+      {
         path: 'prueba',
-        element: <Prueba />,
+        element: <p className="m-24">Sección no disponible.</p>,
       },
       {
         path: '*',

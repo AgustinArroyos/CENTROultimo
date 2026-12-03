@@ -1,32 +1,13 @@
-# Usa una imagen ligera de Node solo para compilar
-FROM node:14-alpine as build
-
-# Establece el directorio de trabajo en el contenedor
+FROM node:22-alpine AS build
 WORKDIR /app
-
-# Copia los archivos de dependencias primero para aprovechar el caché de Docker
 COPY package*.json ./
-
-# Instala las dependencias de producción
-RUN npm ci --only=production
-
-# Copia el código fuente
+RUN npm ci
 COPY . .
-
-# Compila la aplicación de React
+ARG VITE_CATALOGO_API_URL
+ENV VITE_CATALOGO_API_URL=$VITE_CATALOGO_API_URL
 RUN npm run build
 
-# Usa una imagen ligera de Nginx para servir los archivos estáticos
 FROM nginx:alpine
-
-# Copia los archivos compilados desde la fase de construcción
-COPY --from=build /app/build /usr/share/nginx/html
-
-# Copia el archivo de configuración de Nginx (opcional)
-COPY nginx.conf /etc/nginx/nginx.conf
-
-# Expone el puerto 80
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
-
-# Comando para iniciar Nginx
-CMD ["nginx", "-g", "daemon off;"]

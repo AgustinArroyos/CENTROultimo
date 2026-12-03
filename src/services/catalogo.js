@@ -1,0 +1,3 @@
+const BASE = (import.meta.env.VITE_CATALOGO_API_URL || (import.meta.env.DEV ? 'http://localhost:8080' : 'https://admincfapi.ddns.net')).replace(/\/$/, '');
+export async function obtenerCatalogo(signal) { const r=await fetch(`${BASE}/api/public/pagina-web/cursos`, { signal, cache: 'no-store' }); if(!r.ok) throw new Error('No se pudo cargar el catálogo'); return r.json(); }
+export async function obtenerCurso(id, signal) { const r=await fetch(`${BASE}/api/public/pagina-web/cursos/${encodeURIComponent(id)}`, { signal, cache: 'no-store' }); if(r.status===404) return null; if(!r.ok) throw new Error('No se pudo cargar el curso'); return r.json(); }

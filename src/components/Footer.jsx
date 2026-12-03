@@ -10,7 +10,6 @@ gsap.registerPlugin(ScrollTrigger);
 const footerLinks = [
   { label: 'Inicio', to: '/' },
   { label: 'Inscripcion', to: '/inscripcion' },
-  { label: 'Noticias', to: '/posts' },
   { label: 'Cursos', to: '/cursos' },
 ];
 

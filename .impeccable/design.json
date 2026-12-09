@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T12:16:08Z",
+  "title": "Design System: CFPI N°2 — scoped record",
+  "extensions": {
+    "shadows": [
+      { "name": "navbar", "value": "0 20px 25px -5px rgb(2 6 23 / 0.2), 0 8px 10px -6px rgb(2 6 23 / 0.2)", "purpose": "Existing floating navbar separation." }
+    ],
+    "motion": [
+      { "name": "course-interval", "value": "6000ms", "purpose": "Advance and wrap while playback is running; suspend on hover or document hiding, pause on focus/manual interaction; initially paused for reduced motion." },
+      { "name": "course-scroll", "value": "smooth", "purpose": "Programmatic navigation; instant with reduced motion or alignment after resize." },
+      { "name": "navbar-padding", "value": "300ms", "purpose": "Existing navbar padding transition on scroll." }
+    ],
+    "breakpoints": [
+      { "name": "carousel-stacked-max", "value": "767px" },
+      { "name": "navbar-desktop-min", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Course link",
+      "kind": "button",
+      "refersTo": "course-link",
+      "description": "Course detail link from the active carousel card.",
+      "html": "<a class=\"ds-course-link\" href=\"/cursos\">Ver curso <span aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-course-link{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:48px;box-sizing:border-box;padding:12px 20px;border-radius:8px;background:#075985;color:white;font-family:'Open Sans',sans-serif;font-weight:700;text-decoration:none}.ds-course-link:hover{background:#0c4a6e}.ds-course-link:focus-visible{outline:3px solid #0369a1;outline-offset:3px}"
+    },
+    {
+      "name": "Carousel arrow",
+      "kind": "button",
+      "description": "Previous/next circular control.",
+      "html": "<button class=\"ds-course-arrow\" type=\"button\" aria-label=\"Curso siguiente\">→</button>",
+      "css": ".ds-course-arrow{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:#082f49;color:white;font-family:'Open Sans',sans-serif;cursor:pointer}.ds-course-arrow:hover{background:#075985}.ds-course-arrow:focus-visible{outline:3px solid #0369a1;outline-offset:3px}"
+    },
+    {
+      "name": "Playback control",
+      "kind": "button",
+      "description": "Explicit pause/resume control, shown for multiple courses.",
+      "html": "<button class=\"ds-course-playback\" type=\"button\"><span aria-hidden=\"true\">Ⅱ</span> Pausar</button>",
+      "css": ".ds-course-playback{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 12px;box-sizing:border-box;color:#075985;background:transparent;border:0;font-family:'Open Sans',sans-serif;font-weight:700;font-size:.875rem;border-radius:8px}.ds-course-playback:hover{background:#e0eaf3}.ds-course-playback:focus-visible{outline:3px solid #0369a1;outline-offset:3px}"
+    },
+    {
+      "name": "Course card fallback",
+      "kind": "card",
+      "refersTo": "course-card",
+      "description": "Existing missing-poster state shown without a fabricated course or flyer pairing.",
+      "html": "<article class=\"ds-course-card\"><div class=\"ds-course-poster\"><p>Afiche no disponible</p></div><div class=\"ds-course-copy\"><h3>Nuestros cursos</h3></div></article>",
+      "css": ".ds-course-card{display:grid;grid-template-columns:42% 58%;overflow:hidden;border:1px solid #d8e2ed;border-radius:16px;background:white;font-family:'Open Sans',sans-serif;color:#0f172a}.ds-course-poster{display:grid;place-items:center;min-width:0;background:#e8eff6;padding:12px}.ds-course-poster p{padding:48px 20px;color:#334e68;text-align:center}.ds-course-copy{display:flex;align-items:center;min-width:0;padding:clamp(24px,3vw,40px)}.ds-course-copy h3{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.25;font-weight:700;letter-spacing:-.025em;overflow-wrap:anywhere}@media(max-width:767px){.ds-course-card{display:flex;flex-direction:column}.ds-course-copy{padding:24px}.ds-course-copy h3{font-size:1.5rem}}"
+    },
+    {
+      "name": "Navbar surface",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Solid existing navbar surface and enrollment emphasis; structural preview only, not a replacement functional menu.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Vista de navegación\"><span>C. F. P. I. N°2</span><a href=\"/inscripcion\">INSCRIPCION</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;box-sizing:border-box;max-width:1280px;padding:12px 24px;background:#020617;color:white;border-radius:16px;font-family:'Open Sans',sans-serif;box-shadow:0 20px 25px -5px rgb(2 6 23 / .2),0 8px 10px -6px rgb(2 6 23 / .2)}.ds-nav>span{font-size:1rem;font-weight:700}.ds-nav a{border-radius:9999px;padding:8px 16px;background:white;color:#082f49;font-size:.875rem;font-weight:700;text-decoration:none}.ds-nav a:hover{background:#e0f2fe}"
+    }
+  ],
+  "narrative": {
+    "overview": "This records the implemented course carousel (`Cursada`) and shared navbar, not a site-wide redesign or a specification for unrelated sections. The approved direction preserves Open Sans, institutional blue, recognizable navigation, and complete readable course posters. Source authority: `src/components/Cursada.jsx`, `src/components/styles/Cursada.module.css`, `src/components/Navbar.jsx`, `src/index.css`, and `tailwind.config.js`.",
+    "keyCharacteristics": ["Full posters beside readable course descriptions.", "Horizontal browsing with a visible next-card preview.", "Solid dark navigation across routes."],
+    "rules": [],
+    "dos": ["Do preserve complete poster visibility and readable copy in this carousel.", "Do retain the next-card preview, visible controls, focus treatment, and reduced-motion behavior.", "Do keep the navbar surface solid across routes and scroll positions."],
+    "donts": ["Don't apply these carousel dimensions as global layout rules.", "Don't infer a new brand identity or rules for unrelated components from this scoped record."]
+  }
+}

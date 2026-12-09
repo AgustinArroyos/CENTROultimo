@@ -1,0 +1,162 @@
+.section {
+  padding-inline: 24px;
+}
+
+.container {
+  max-width: 1152px;
+  margin-inline: auto;
+}
+
+.enrollment {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 32px;
+  padding: clamp(32px, 5vw, 64px);
+  border-radius: 16px;
+  background-color: #082f49;
+  color: #fff;
+}
+
+.enrollmentTitle {
+  max-width: 18ch;
+  font-size: clamp(2rem, 4.25vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.enrollmentTitle span {
+  color: #bae6fd;
+}
+
+.enrollmentLink {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 52px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #082f49;
+  font-weight: 700;
+}
+
+.enrollmentLink:hover {
+  background-color: #e0f2fe;
+}
+
+.enrollmentLink:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 4px;
+}
+
+.faqLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 48px;
+  padding-block: 72px;
+}
+
+.faqTitle {
+  max-width: 12ch;
+  color: #0f172a;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.questions {
+  border-top: 1px solid #d8e2ed;
+}
+
+.question {
+  border-bottom: 1px solid #d8e2ed;
+}
+
+.question summary {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 8px;
+  list-style: none;
+  color: #0f172a;
+  font-weight: 700;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+.question summary:hover,
+.question[open] summary {
+  color: #075985;
+}
+
+.question summary:focus-visible {
+  outline: 2px solid #0369a1;
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.indicator {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border-radius: 50%;
+  background-color: #e8eff6;
+  color: #075985;
+  font-size: 0.75rem;
+}
+
+.minus,
+.question[open] .plus {
+  display: none;
+}
+
+.question[open] .minus {
+  display: block;
+}
+
+.question p {
+  max-width: 70ch;
+  padding: 0 8px 20px;
+  color: #475569;
+  line-height: 1.75;
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-inline: 16px;
+  }
+
+  .enrollment {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 24px;
+    padding: 32px 24px;
+  }
+
+  .faqLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-block: 48px;
+  }
+
+  .faqTitle {
+    max-width: none;
+  }
+}

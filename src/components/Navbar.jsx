@@ -26,19 +26,18 @@ const Navbar = () => {
   const headerRef = useRef(null);
   const mobileMenuRef = useRef(null);
   const location = useLocation();
-  const isInscripcionPage = location.pathname === '/inscripcion';
-  const navRouteClass = isInscripcionPage
-    ? 'border-sky-200/25 bg-slate-950 py-3 shadow-2xl shadow-slate-950/35 backdrop-blur-xl'
-    : isSticky
-      ? 'border-white/15 bg-slate-950/90 py-2 shadow-2xl shadow-slate-950/20 backdrop-blur-xl'
-      : 'border-white/10 bg-slate-950/78 py-3 backdrop-blur-lg';
+  const navRouteClass = isSticky
+    ? 'bg-slate-950 py-2 shadow-xl shadow-slate-950/20'
+    : 'bg-slate-950 py-3 shadow-xl shadow-slate-950/20';
 
   useEffect(() => {
-    gsap.fromTo(
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const animation = gsap.fromTo(
       headerRef.current,
       { y: -24, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }
     );
+    return () => animation.revert();
   }, []);
 
   useEffect(() => {
@@ -54,7 +53,7 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    if (isMenuOpen && mobileMenuRef.current) {
+    if (isMenuOpen && mobileMenuRef.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       gsap.fromTo(
         mobileMenuRef.current,
         { y: -12, opacity: 0 },
@@ -71,6 +70,7 @@ const Navbar = () => {
             onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
             className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-slate-100 transition hover:bg-white/10 hover:text-white"
             type="button"
+            aria-expanded={openDropdown === item.label}
           >
             {item.label}
             <FaChevronDown className={`h-3 w-3 transition ${openDropdown === item.label ? 'rotate-180' : ''}`} />
@@ -156,7 +156,7 @@ const Navbar = () => {
   return (
     <CatalogoContext.Provider value={catalogo}><div>
       <header ref={headerRef} className="fixed left-0 right-0 top-0 z-[10001] px-3 py-3 md:px-6">
-        <nav className={`mx-auto max-w-7xl rounded-3xl border px-4 transition-all duration-300 md:px-6 ${navRouteClass}`}>
+        <nav className={`mx-auto max-w-7xl rounded-2xl px-4 transition-[padding] duration-300 md:px-6 ${navRouteClass}`}>
           <div className="flex items-center justify-between gap-5">
             <Link to="/" className="flex min-w-0 items-center gap-3">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white shadow-lg shadow-sky-950/20">
@@ -176,14 +176,15 @@ const Navbar = () => {
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="grid h-11 w-11 place-items-center rounded-2xl bg-white/10 text-white transition hover:bg-white/20 lg:hidden"
               type="button"
-              aria-label={isMenuOpen ? 'Cerrar menu' : 'Abrir menu'}
+              aria-expanded={isMenuOpen}
+              aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
             >
               {isMenuOpen ? <FaTimes className="h-5 w-5" /> : <FaBars className="h-5 w-5" />}
             </button>
           </div>
 
           {isMenuOpen && (
-            <div ref={mobileMenuRef} className="grid gap-3 pt-4 lg:hidden">
+            <div ref={mobileMenuRef} className="grid max-h-[calc(100dvh-120px)] gap-3 overflow-y-auto pt-4 lg:hidden">
               {items.map(renderMobileItem)}
             </div>
           )}

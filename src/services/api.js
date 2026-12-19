@@ -70,8 +70,8 @@ export const fetchHorarios = async (cursoId, token) => {
   }
 };
 
-export const postPreinscripto = (data) => {
-  return axios.post(`${NEW_API_BASE_URL}/api/preinscriptos`, data);
+export const postPreinscripto = (corteId, data) => {
+  return axios.post(`${NEW_API_BASE_URL}/api/cortes/${corteId}/preinscriptos-publicos`, data);
 };
 
 // Nuevos endpoints (API plana, sin Strapi)

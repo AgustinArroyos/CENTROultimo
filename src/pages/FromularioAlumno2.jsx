@@ -61,17 +61,24 @@ const FormularioAlumno = () => {
       sexo: formData.Sexo === 'true',
       correo: formData.correo,
       celular: formData.Celular,
-      corteId: selectedCorte.id,
     };
 
-    postPreinscripto(payload)
-      .then(() => {
-        setSubmittedData({ ...formData, cursoNombre: selectedCurso.nombre });
+    postPreinscripto(selectedCorte.id, payload)
+      .then(({ data }) => {
+        setSubmittedData({
+          nombre: formData.nombre,
+          apellido: formData.apellido,
+          cursoNombre: selectedCurso.nombre,
+          resultado: data.resultado,
+        });
         setSubmissionSuccess(true);
         resetForm();
       })
-      .catch(() => {
-        setErrorMessage('Ocurrió un error al enviar el formulario. Por favor, inténtelo de nuevo.');
+      .catch((error) => {
+        const respuesta = error.response?.data;
+        const errores = Object.values(respuesta?.fieldErrors ?? {}).join(' ');
+        const mensaje = respuesta?.code && respuesta.message;
+        setErrorMessage(errores || mensaje || 'No pudimos confirmar el envío. Volvé a intentarlo.');
       });
   };
 
@@ -140,6 +147,7 @@ const FormularioAlumno = () => {
               nombre={submittedData.nombre}
               apellido={submittedData.apellido}
               curso={submittedData.cursoNombre}
+              resultado={submittedData.resultado}
             />
             <Aviso />
           </>
